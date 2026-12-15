@@ -1,8 +1,22 @@
 # qatlas-discovery
 
+[QuantumAtlas](https://github.com/IAI-USTC-Quantum/QuantumAtlas) · [CLI](https://github.com/IAI-USTC-Quantum/qatlas-cli) · [Search 检索](https://github.com/IAI-USTC-Quantum/qatlas-search) · [Match 匹配](https://github.com/IAI-USTC-Quantum/qatlas-match) · [Apache-2.0](LICENSE)
+
 QuantumAtlas 的检索与匹配客户端。Python 3.11+，运行时只依赖标准库。两个命令共享同一个协议，分别保留检索与只读匹配的语义。源码不包含数据库连接或外部学术源 SDK。
 
+## 源码安装
+
+在 Python 3.11+ 虚拟环境中安装库，或在下方的开发环境中测试。
+
+```bash
+python -m pip install git+https://github.com/IAI-USTC-Quantum/qatlas-discovery.git
+python -c "from qatlas_discovery import search, match"
+```
+
 ## 通过 qatlas-cli 使用
+
+命令由接入 Discovery 的 CLI 提供。单独安装库不会注册 `qatlas` 命令。
+PyPI 的 `qatlas-cli 0.39.1` 仍使用旧版检索。
 
 ```bash
 qatlas search "quantum phase estimation" --limit 5
@@ -25,8 +39,17 @@ printf '%s\n' 1706.03762 2302.02454 | qatlas match --file - --ids
 `search.main(argv, connect=connect, version=version)` 或 `match.main(...)`。宿主负责身份验证、服务地址、超时、版本协商和 HTTP，错误通过 `RequestError` 传递。服务端专用的 `--direct` 模式由宿主按需分派给已有插件。
 
 ```bash
+git clone https://github.com/IAI-USTC-Quantum/qatlas-discovery.git
+cd qatlas-discovery
 uv sync --locked
 uv run --no-sync ruff check .
 uv run --no-sync pytest -q
 uv build --no-build-isolation --python .venv/bin/python
 ```
+
+## 参与开发
+
+欢迎通过 [Issues](https://github.com/IAI-USTC-Quantum/qatlas-discovery/issues) 提交可复现的问题，或用 Pull Request 贡献改进。
+涉及行为变化时请附离线测试，使用合成样例或模拟响应。请先移除凭据、内部地址和用户数据。
+
+源码按 [Apache License 2.0](LICENSE) 许可。外部数据源、论文全文及托管服务各自的访问条件仍然适用。
