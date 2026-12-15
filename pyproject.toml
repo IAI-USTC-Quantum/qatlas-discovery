@@ -1,0 +1,24 @@
+[project]
+name = "qatlas-discovery"
+version = "0.1.0"
+description = "Server-side paper search and read-only identity matching commands for QuantumAtlas"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.15", "hatchling>=1.24"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/qatlas_discovery"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
